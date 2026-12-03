@@ -68,6 +68,18 @@ For Qwen training, `target_classes=("no_glasses", "glasses")` names the two role
 
 [Own-data format and training guide](docs/guides/vision-language.md)
 
+### Vision-only classifiers
+
+Run the complete public-photo example from the checkout on a GPU workstation:
+
+```bash
+python -m gradiend.examples.vision_classification_pipeline --demo hat --output runs/hat-demo
+```
+
+This downloads matched photos, fits a classification head, trains GRADIEND, evaluates held-out images, and exports an edit when it passes the validation gate. Add `--smoke` for a short execution check. Use `--data images.csv --target hat --rival no_hat` in place of `--demo hat` for your own labeled images.
+
+`VisionClassificationTrainer` can fit a classification head on a pretrained vision backbone and then learn a one-sided feature on the same trainer. The loss target changes between the target and rival labels while the image stays fixed. The full backbone is eligible for pre-pruning by default, and parameter patterns can select layers across the backbone. [Image-classification quickstart](docs/guides/vision-classification.md)
+
 ![GRADIEND overview](docs/img/workflow-diagram.png)
 
 **Try it in Google Colab:** [Quickstart](https://colab.research.google.com/github/aieng-lab/gradiend/blob/main/gradiend/examples/demo/01_quickstart_english_pronouns.ipynb) · [Sentiment](https://colab.research.google.com/github/aieng-lab/gradiend/blob/main/gradiend/examples/demo/02_sentiment.ipynb) · [Compare features](https://colab.research.google.com/github/aieng-lab/gradiend/blob/main/gradiend/examples/demo/03_compare_features.ipynb) · [Learn your own feature](https://colab.research.google.com/github/aieng-lab/gradiend/blob/main/gradiend/examples/demo/04_learn_your_own_feature.ipynb)

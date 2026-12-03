@@ -134,7 +134,8 @@ def _filter_params_by_include(
     params: Optional[List[str]],
 ) -> OrderedDict[str, torch.Tensor]:
     """
-    Filter param_lookup to names that match params (exact or wildcard).
+    Filter param_lookup by exact names, legacy wildcards, or ``re:`` regular expressions.
+    All patterns match the complete parameter name.
     If params is None, return param_lookup unchanged.
     """
     if not params:
@@ -145,7 +146,8 @@ def _filter_params_by_include(
         if pattern in param_lookup:
             matched.append(pattern)
             continue
-        regex = re.compile(pattern.replace(".", r"\.").replace("*", r".*"))
+        expression = pattern[3:] if pattern.startswith("re:") else pattern.replace(".", r"\.").replace("*", r".*")
+        regex = re.compile(expression)
         for k in keys:
             if k not in matched and regex.fullmatch(k):
                 matched.append(k)

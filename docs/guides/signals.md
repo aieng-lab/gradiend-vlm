@@ -73,7 +73,7 @@ across sites and models.
 | `SignalScope.layer(9)` | One transformer-layer output |
 | [`SignalScope`][gradiend.trainer.core.signals.SignalScope].embeddings() | The combined embedding stream |
 | [`SignalScope`][gradiend.trainer.core.signals.SignalScope].word_embedding() | The token-embedding lookup |
-| `SignalScope.from_values(params=[...])` | Explicit parameter names/wildcards (gradient signals) |
+| `SignalScope.from_values(params=[...])` | Parameter names, wildcards, or `re:` regular expressions (gradient signals) |
 | `SignalScope.from_values(activation_sites=[...])` | Explicit module names/wildcards (activation signals) |
 
 The semantic shortcuts (`layers`, `layer`, `embeddings`, `word_embedding`) are

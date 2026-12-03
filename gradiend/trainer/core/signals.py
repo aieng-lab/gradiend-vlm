@@ -450,7 +450,7 @@ class SignalScope:
     """
     Where a signal is measured (eligibility), independent of *what* is measured.
 
-    - ``params``: weight-parameter names/wildcards (gradient signals).
+    - ``params``: weight-parameter names, wildcards, or ``re:`` regular expressions (gradient signals).
     - ``activation_sites``: module names/wildcards (activation signals).
     - ``mode``: ``"default"`` (backbone/text tower) or ``"full"`` preset.
     - ``activation_selector``: semantic shortcut built by :meth:`layers`,

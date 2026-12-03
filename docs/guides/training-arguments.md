@@ -215,11 +215,11 @@ Supported objectives are `auto`, `mlm_mask_token`, `clm_next_token`,
 
 ### Model Parameters (Which Layers To Use) {#model-parameters-which-layers-to-use}
 
-`params` accepts exact parameter names or simple wildcard patterns:
+Select parameters by exact name, wildcard, or a full-name regular expression with the `re:` prefix.
 
 ```python
 args = TrainingArguments(
-    params=["bert.encoder.layer.0.*", "bert.encoder.layer.1.*"],
+    signal_scope=SignalScope.from_values(params=[r"re:bert\.encoder\.layer\.[01]\..*"]),
 )
 ```
 

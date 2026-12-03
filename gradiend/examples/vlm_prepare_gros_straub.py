@@ -5,6 +5,8 @@ public Mendeley Data archives (``bpy24trj6s``, ``ycjd7mdsbs``, ``55wmmr8j3g``,
 ``zsv3bgp7t4``) using HTTP range requests so the multi-gigabyte source ZIPs do
 not need to be stored on disk.
 
+Requires curl 7.84.0 or later on PATH for HTTP range header validation.
+
 Example usage:
 
     python -m gradiend.examples.vlm_prepare_gros_straub --concept glasses --output data/gros_straub_glasses
